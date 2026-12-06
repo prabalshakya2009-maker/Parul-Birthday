@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>🎉 Happy Birthday, Parul! 🎂 A Special Celebration</title>
+    <meta name="description" content="A special interactive birthday celebration for Parul with music, candles, balloons, scratch-off surprises, and wish lanterns.">
+    <meta name="theme-color" content="#ec4899">
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="🎉 A Special Birthday Celebration Just For You! 🎂">
+    <meta property="og:description" content="Open your interactive birthday celebration featuring music, candles, balloons, and personal wishes!">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🎉 A Special Birthday Celebration Just For You! 🎂">
+    <meta name="twitter:description" content="Open your interactive birthday celebration featuring music, candles, balloons, and personal wishes!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon Emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+<body>
+
+    <!-- AMBIENT AURORA BACKDROP + CANVASES -->
+    <div class="aurora-backdrop" aria-hidden="true">
+        <span class="aurora-orb orb-1"></span>
+        <span class="aurora-orb orb-2"></span>
+    </div>
+    <canvas id="starfieldCanvas"></canvas>
+    <canvas id="balloonCanvas" title="Click or tap any balloon to pop it!"></canvas>
+    <canvas id="celebrationCanvas"></canvas>
+
+    <!-- ENTRANCE SURPRISE OVERLAY (Unlocks Web Audio Autoplay Policy) -->
+    <div class="entrance-overlay" id="entranceOverlay">
+        <div class="entrance-card">
+            <div class="gift-box-icon" id="entranceGiftIcon" role="button" tabindex="0" aria-label="Open birthday gift">🎁</div>
+            <span class="entrance-tag" id="entranceTag">Special Delivery For Parul</span>
+            <h1>Happy Birthday, <span id="entranceName">Parul</span>! 🎂</h1>
+            <p>Put on your party hat and turn up your volume for an interactive birthday celebration filled with music, secret surprises, and magic.</p>
+            <button type="button" class="btn-open-surprise" id="btnOpenSurprise">
+                <span>✨</span> Open Your Surprise <span>🎉</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TOP CONTROLS NAVBAR -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="nav-top-row">
+                <div class="brand-badge">
+                    <span>🎂</span>
+                    <span>Birthday Magic</span>
+                </div>
+
+                <!-- Music Control Pill -->
+                <div class="music-pill">
+                    <button type="button" class="btn-music-toggle" id="btnMusicToggle" title="Play / Pause Birthday Song">
+                        <span id="musicIcon">▶️</span>
+                    </button>
+                    <div class="equalizer-bars" id="equalizerBars">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <select class="music-style-select" id="musicStyleSelect" title="Select instrument style">
+                        <option value="musicbox">🔔 Music Box</option>
+                        <option value="piano">🎹 Piano</option>
+                        <option value="lofi">🎷 Sunset Lofi</option>
+                        <option value="synth">👾 8-Bit Party</option>
+                    </select>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.65" title="Adjust Volume" aria-label="Music volume slider">
+                    <button type="button" class="btn-music-toggle" id="btnMute" title="Mute / Unmute" style="font-size: 1rem;">🔊</button>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <!-- Sparkler Wand Toggle -->
+                <button type="button" class="nav-btn" id="btnSparklerToggle" title="Toggle Sparkler Wand: click and drag across screen to draw glowing golden sparks!">
+                    <span>✨</span> Sparkler
+                </button>
+
+                <!-- Confetti Cannon Blast -->
+                <button type="button" class="nav-btn" id="btnBlastConfetti" title="Fire Confetti Cannon!">
+                    <span>🎉</span> Cannon
+                </button>
+
+                <!-- Theme Switcher -->
+                <button type="button" class="nav-btn" id="btnThemeToggle" title="Switch Theme">
+                    <span>🎨</span> Theme
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+
+        <!-- HERO GREETING BANNER -->
+        <section class="hero-banner">
+            <div class="sparkle-tag">
+                <span>✨</span> TODAY IS A CELEBRATION <span>✨</span>
+            </div>
+            <h1 class="celebration-title">
+                Happy Birthday, <span id="recipientName" class="recipient-highlight">Parul</span>!
+                <span id="ageBadge" class="age-badge" style="display: none;"></span>
+            </h1>
+            <p class="hero-subtitle">
+                Wishing you a day filled with boundless laughter, unforgettable moments, and every joy your heart can hold!
+            </p>
+
+            <!-- Quick Cheer Pills -->
+            <div class="quick-cheer-pills">
+                <button type="button" class="cheer-pill" data-cheer="party">🎉 Woohoo!</button>
+                <button type="button" class="cheer-pill" data-cheer="love">💖 Big Love!</button>
+                <button type="button" class="cheer-pill" data-cheer="cake">🍰 Eat Cake!</button>
+                <button type="button" class="cheer-pill" data-cheer="cheers">🥂 Cheers To You!</button>
+                <button type="button" class="cheer-pill" data-cheer="dance">💃 Dance Time!</button>
+            </div>
+
+            <!-- Interactive Surprise Discovery Tracker -->
+            <div class="surprise-tracker" id="surpriseTracker" aria-label="Birthday surprises progress">
+                <span class="tracker-label">✨ Surprises Unlocked: <strong id="trackerCount">0 / 5</strong></span>
+                <div class="tracker-dots">
+                    <span class="tracker-dot" data-step="candles" title="Blow out the birthday candles">🕯️</span>
+                    <span class="tracker-dot" data-step="letter" title="Break the golden wax seal on your letter">💌</span>
+                    <span class="tracker-dot" data-step="scratch" title="Scratch off your secret VIP gift">🎟️</span>
+                    <span class="tracker-dot" data-step="cards" title="Flip all 3 memory cards">💫</span>
+                    <span class="tracker-dot" data-step="memories" title="Reveal all 4 birthday photos">📸</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CAKE CENTERPIECE -->
+        <section class="cake-section reveal-section" id="cakeSection">
+            <h2 class="section-title">🎂 The Birthday Cake</h2>
+            <p class="section-subtitle">Click or tap candles to blow them out, or make a wish below!</p>
+
+            <div class="cake-stage">
+                <div class="cake-wrapper" id="cakeWrapper">
+                    <!-- Candles Row -->
+                    <div class="candles-row">
+                        <div class="candle" tabindex="0" role="button" aria-label="First birthday candle (click or press Enter to blow out)" title="Click or tap to blow out!">
+                            <div class="candle-wick"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-smoke"></div>
+                        </div>
+                        <div class="candle" tabindex="0" role="button" aria-label="Second birthday candle (click or press Enter to blow out)" title="Click or tap to blow out!">
+                            <div class="candle-wick"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-smoke"></div>
+                        </div>
+                        <div class="candle" tabindex="0" role="button" aria-label="Middle birthday candle (click or press Enter to blow out)" title="Click or tap to blow out!">
+                            <div class="candle-wick"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-smoke"></div>
+                        </div>
+                        <div class="candle" tabindex="0" role="button" aria-label="Fourth birthday candle (click or press Enter to blow out)" title="Click or tap to blow out!">
+                            <div class="candle-wick"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-smoke"></div>
+                        </div>
+                        <div class="candle" tabindex="0" role="button" aria-label="Fifth birthday candle (click or press Enter to blow out)" title="Click or tap to blow out!">
+                            <div class="candle-wick"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-smoke"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Tier -->
+                    <div class="cake-tier top">
+                        <div class="icing-drips"></div>
+                        <div class="tier-berries">
+                            <span>🍓</span><span>🫐</span><span>🍓</span>
+                        </div>
+                    </div>
+
+                    <!-- Middle Tier -->
+                    <div class="cake-tier middle">
+                        <div class="icing-drips"></div>
+                        <div class="tier-sprinkles"></div>
+                    </div>
+
+                    <!-- Bottom Tier -->
+                    <div class="cake-tier bottom">
+                        <div class="icing-drips"></div>
+                        <div class="tier-sprinkles"></div>
+                    </div>
+
+                    <!-- Cake Plate & Pedestal -->
+                    <div class="cake-plate"></div>
+                    <div class="cake-pedestal"></div>
+
+                    <!-- Animated Served Cake Slice (Reveals on Cut Slice) -->
+                    <div class="cut-slice-display" id="cutSliceDisplay">
+                        <div class="cut-slice-plate">
+                            <div class="slice-triangle">
+                                <span class="slice-berry">🍓</span>
+                                <div class="slice-layer frosting"></div>
+                                <div class="slice-layer sponge"></div>
+                                <div class="slice-layer cream"></div>
+                                <div class="slice-layer sponge-base"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cake Knife Animation Element -->
+                    <div class="cake-knife" id="cakeKnife">🔪</div>
+                </div>
+            </div>
+
+            <!-- Cake Interaction Controls -->
+            <div class="cake-actions">
+                <button type="button" class="btn-action blow-btn" id="btnBlowCandles">
+                    <span>🕯️</span> Make a Wish & Blow Candles
+                </button>
+                <button type="button" class="btn-action mic-btn" id="btnMicBlow" title="Enable mic to blow out candles in real life!">
+                    <span>🎤</span> Blow With Mic
+                </button>
+                <button type="button" class="btn-action" id="btnCutCake">
+                    <span>🍰</span> Cut a Slice
+                </button>
+            </div>
+
+            <!-- Live Microphone Breath Meter (Visible while Mic Blow is active) -->
+            <div class="mic-meter-wrapper" id="micMeterWrapper" hidden>
+                <div class="mic-meter-label">
+                    <span>🌬️ Breath Power</span>
+                    <span id="micMeterStatus">Blow gently toward your mic!</span>
+                </div>
+                <div class="mic-meter-track">
+                    <div class="mic-meter-fill" id="micMeterFill"></div>
+                </div>
+            </div>
+
+            <!-- Status Banner -->
+            <div class="cake-feedback" id="cakeFeedback" aria-live="polite">
+                ✨ The candles are burning bright with wishes! ✨
+            </div>
+        </section>
+
+        <!-- HEARTFELT GREETING CARD & CELEBRATION PANEL -->
+        <section class="wish-card-section reveal-section">
+            <!-- Left: Wax-Sealed Parchment Letter -->
+            <div class="parchment-letter is-sealed" id="parchmentLetter">
+                <!-- Interactive Wax Seal Overlay -->
+                <div class="letter-seal-overlay" id="letterSealOverlay">
+                    <div class="envelope-flap"></div>
+                    <button type="button" class="wax-seal-btn" id="btnBreakSeal" aria-label="Tap to break the golden wax seal and read your birthday letter">
+                        <span class="wax-seal-emblem">💌</span>
+                    </button>
+                    <div class="seal-caption">
+                        <strong>Sealed With Love For <span id="sealRecipientName">Parul</span></strong>
+                        <span>Tap the golden wax seal to open your letter ✨</span>
+                    </div>
+                </div>
+
+                <div class="letter-header">
+                    <div class="letter-to" id="letterTo">Dearest Parul,</div>
+                    <div class="letter-pretitle">From the bottom of my heart</div>
+                </div>
+                <div class="letter-body" id="letterBody">
+                    May your special day be overflowing with pure happiness, endless laughter, and all the sweetest memories! You bring so much joy and light to everyone around you. Here's to making this year your most unforgettable chapter yet! 🌟💖
+                </div>
+                <div class="letter-footer">
+                    <div>
+                        <div class="letter-from-title">Warm wishes</div>
+                        <div class="letter-signature" id="letterSignature">With Love, Everyone</div>
+                    </div>
+                    <div class="letter-footer-actions">
+                        <button type="button" class="btn-keepsake" id="btnSaveKeepsake" title="Download a keepsake birthday card PNG">
+                            <span>📸</span> Save Card
+                        </button>
+                        <div class="letter-balloon-emoji">🎈</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Surprises Panel -->
+            <div class="side-celebration-panel">
+                <!-- Golden Scratch-Off Surprise Ticket -->
+                <div class="interactive-box scratch-ticket-box" id="scratchTicketBox">
+                    <h3><span>🎟️</span> Secret Scratch-Off Gift</h3>
+                    <div class="scratch-card-container" id="scratchCardContainer">
+                        <div class="scratch-reveal-layer">
+                            <span class="scratch-vip-tag">✨ BIRTHDAY VIP SURPRISE ✨</span>
+                            <p class="scratch-reward-text" id="scratchRewardText">
+                                🎁 One Favorite Treat, Dessert Date & Endless Wishes — Redeemable Anytime! 💖
+                            </p>
+                        </div>
+                        <canvas id="scratchCanvas" aria-label="Scratch off the golden foil to reveal your secret birthday surprise"></canvas>
+                    </div>
+                    <div class="scratch-footer">
+                        <span class="scratch-status" id="scratchStatusText">Rub the gold foil to reveal! ✨</span>
+                        <button type="button" class="btn-mini-reset" id="btnResetScratch" title="Reset scratch card">↻ Re-foil</button>
+                    </div>
+                </div>
+
+                <!-- Balloon Pop Counter Mini-Game -->
+                <div class="interactive-box">
+                    <h3><span>🎈</span> Pop The Floating Balloons!</h3>
+                    <p class="balloon-help-text">
+                        Click or tap the rising balloons in the sky to pop them!
+                    </p>
+                    <div class="balloon-stats-grid">
+                        <div class="balloon-pop-counter">
+                            <span class="counter-label">Popped</span>
+                            <span class="counter-value" id="poppedCount">0</span>
+                        </div>
+                        <div class="balloon-pop-counter">
+                            <span class="counter-label">Party Score</span>
+                            <span class="counter-value score" id="partyScore">0</span>
+                        </div>
+                    </div>
+                    <div class="balloon-combo-badge" id="balloonComboBadge">🔥 COMBO x2!</div>
+                    <div class="balloon-substats">
+                        <span>Best Streak: <strong id="bestStreak">0</strong></span>
+                        <span class="golden-hint">✨ Gold Balloon = +50 pts!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D FLIP COMPLIMENT CARDS -->
+        <section class="flip-cards-section reveal-section" aria-label="Reasons You Are Amazing">
+            <div class="section-header-centered">
+                <h2 class="section-title">💫 3 Reasons You're Unforgettable</h2>
+                <p class="section-subtitle">Tap each glowing card to flip and uncover a hidden note!</p>
+            </div>
+            <div class="flip-cards-grid">
+                <div class="flip-card" data-card="1" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="flip-card-num">01</span>
+                            <span class="flip-card-icon">✨</span>
+                            <h4>Card #1: Your Light</h4>
+                            <span class="flip-tap-hint">Tap to flip ↻</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="flip-back-badge">🌟 Superpower</span>
+                            <p id="flipMsg1">Your smile effortlessly brightens every single room you walk into — never stop shining!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" data-card="2" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="flip-card-num">02</span>
+                            <span class="flip-card-icon">💖</span>
+                            <h4>Card #2: Your Heart</h4>
+                            <span class="flip-tap-hint">Tap to flip ↻</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="flip-back-badge">💕 Pure Magic</span>
+                            <p id="flipMsg2">Your kindness, warmth, and laughter make every ordinary moment feel like a cherished memory.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" data-card="3" tabindex="0" role="button" aria-pressed="false">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="flip-card-num">03</span>
+                            <span class="flip-card-icon">🚀</span>
+                            <h4>Card #3: Your Year Ahead</h4>
+                            <span class="flip-tap-hint">Tap to flip ↻</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <span class="flip-back-badge">👑 Future Glory</span>
+                            <p id="flipMsg3">May this new chapter bring bold adventures, dreams come true, and happiness beyond measure!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAP-TO-REVEAL POLAROID GALLERY (NO CAPTIONS) -->
+        <section class="memory-gallery-section reveal-section" id="memoryGallerySection" aria-label="Birthday Photo Gallery">
+            <div class="section-header-centered">
+                <h2 class="section-title">📸 Moments That Shine</h2>
+                <p class="section-subtitle">Tap each frosted Polaroid to reveal a photo — then tap again to view full size!</p>
+            </div>
+
+            <div class="polaroid-grid">
+                <div class="polaroid-card is-locked" data-index="0" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 1">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-photo-wrap">
+                            <img src="photos/photo1.jpg" alt="Parul memory 1" class="polaroid-img" loading="lazy">
+                            <div class="polaroid-lock-veil">
+                                <span class="veil-icon">✨</span>
+                                <span class="veil-text">Tap to Reveal</span>
+                            </div>
+                        </div>
+                        <div class="polaroid-chin">
+                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 1">💖</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="polaroid-card is-locked" data-index="1" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 2">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-photo-wrap">
+                            <img src="photos/photo2.jpg" alt="Parul memory 2" class="polaroid-img" loading="lazy">
+                            <div class="polaroid-lock-veil">
+                                <span class="veil-icon">✨</span>
+                                <span class="veil-text">Tap to Reveal</span>
+                            </div>
+                        </div>
+                        <div class="polaroid-chin">
+                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 2">💖</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="polaroid-card is-locked" data-index="2" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 3">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-photo-wrap">
+                            <img src="photos/photo3.jpg" alt="Parul memory 3" class="polaroid-img" loading="lazy">
+                            <div class="polaroid-lock-veil">
+                                <span class="veil-icon">✨</span>
+                                <span class="veil-text">Tap to Reveal</span>
+                            </div>
+                        </div>
+                        <div class="polaroid-chin">
+                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 3">💖</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="polaroid-card is-locked" data-index="3" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 4">
+                    <div class="polaroid-frame">
+                        <div class="polaroid-photo-wrap">
+                            <img src="photos/photo4.jpg" alt="Parul memory 4" class="polaroid-img" loading="lazy">
+                            <div class="polaroid-lock-veil">
+                                <span class="veil-icon">✨</span>
+                                <span class="veil-text">Tap to Reveal</span>
+                            </div>
+                        </div>
+                        <div class="polaroid-chin">
+                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 4">💖</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FULL-SCREEN GLASSMORPHIC PHOTO LIGHTBOX -->
+    <div class="lightbox-overlay" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+        <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Close photo view">&times;</button>
+        <button type="button" class="lightbox-nav prev" id="btnLightboxPrev" aria-label="Previous photo">&#8249;</button>
+        <div class="lightbox-frame">
+            <img src="" alt="Parul birthday photo" id="lightboxImg" class="lightbox-img">
+        </div>
+        <button type="button" class="lightbox-nav next" id="btnLightboxNext" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-msg" id="toastMsg">Notification message</div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with love & celebration magic ✨ • Happy Birthday, <span id="footerName">Parul</span>!</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script src="audio-synth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
