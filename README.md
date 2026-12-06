@@ -30,7 +30,7 @@ An interactive, responsive birthday celebration web application crafted exclusiv
   - Parchment greeting letter sealed with an interactive **Golden Wax Seal** (tap to break open!) plus a **Save Keepsake Card (PNG)** download button.
   - **Interactive Golden Scratch-Off Surprise Ticket**: Rub away metallic gold foil to reveal a customizable secret birthday gift or treat.
   - **3D Flip Compliment Cards**: Three interactive cards revealing personalized reasons Parul is unforgettable.
-  - **Tap-to-Reveal Polaroid Photo Gallery & Lightbox**: 4 frosted Polaroid photos stored in `photos/` (`photo1.jpg`–`photo4.jpg`) that unblur on tap and open in a full-screen lightbox with heart reactions.
+  - **3D Swipeable Story Deck, Story Reel & Collage Export**: Interactive stacked portrait deck (`photos/photo1.jpg`–`photo4.jpg`) with frosted tap-to-unveil cards, story progress bars, swipe navigation, an animated **Play Story Reel**, and a downloadable **4-Photo Birthday Collage (PNG)**.
   - **Surprises Discovery Tracker**: Track unlocked surprises (`0 / 5`) toward a Grand Birthday Finale!
 - 🎨 **Multi-Theme Support**:
   - **Midnight Galaxy** (Neon, deep violet, and gold)

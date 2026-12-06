@@ -774,6 +774,28 @@ class BirthdayAudioEngine {
         osc.start(t);
         osc.stop(t + 0.3);
     }
+
+    // 15. Ascending Celestial Locket Chime (C5 -> E5 -> G5 -> C6)
+    playLocketChime(stepIndex = 0) {
+        this.initContext();
+        if (!this.ctx || !this.sfxGain) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const freq = notes[Math.max(0, Math.min(3, stepIndex))];
+        const t = this.ctx.currentTime;
+        [freq, freq * 2].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.28 : 0.12, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+            osc.connect(g);
+            g.connect(this.sfxGain);
+            osc.start(t);
+            osc.stop(t + 0.7);
+        });
+    }
 }
 
 // Export as global

@@ -37,7 +37,7 @@
         <div class="entrance-card">
             <div class="gift-box-icon" id="entranceGiftIcon" role="button" tabindex="0" aria-label="Open birthday gift">🎁</div>
             <span class="entrance-tag" id="entranceTag">Special Delivery For Parul</span>
-            <h1>Happy Birthday, <span id="entranceName">Parul</span>! 🎂</h1>
+            <h1>Happy Birthday</h1>
             <p>Put on your party hat and turn up your volume for an interactive birthday celebration filled with music, secret surprises, and magic.</p>
             <button type="button" class="btn-open-surprise" id="btnOpenSurprise">
                 <span>✨</span> Open Your Surprise <span>🎉</span>
@@ -107,15 +107,6 @@
             <p class="hero-subtitle">
                 Wishing you a day filled with boundless laughter, unforgettable moments, and every joy your heart can hold!
             </p>
-
-            <!-- Quick Cheer Pills -->
-            <div class="quick-cheer-pills">
-                <button type="button" class="cheer-pill" data-cheer="party">🎉 Woohoo!</button>
-                <button type="button" class="cheer-pill" data-cheer="love">💖 Big Love!</button>
-                <button type="button" class="cheer-pill" data-cheer="cake">🍰 Eat Cake!</button>
-                <button type="button" class="cheer-pill" data-cheer="cheers">🥂 Cheers To You!</button>
-                <button type="button" class="cheer-pill" data-cheer="dance">💃 Dance Time!</button>
-            </div>
 
             <!-- Interactive Surprise Discovery Tracker -->
             <div class="surprise-tracker" id="surpriseTracker" aria-label="Birthday surprises progress">
@@ -248,22 +239,26 @@
                         <span class="wax-seal-emblem">💌</span>
                     </button>
                     <div class="seal-caption">
-                        <strong>Sealed With Love For <span id="sealRecipientName">Parul</span></strong>
+                        <strong>Sealed with love</strong>
                         <span>Tap the golden wax seal to open your letter ✨</span>
                     </div>
                 </div>
 
                 <div class="letter-header">
-                    <div class="letter-to" id="letterTo">Dearest Parul,</div>
+                    <div class="letter-to" id="letterTo">My Dear Sister</div>
                     <div class="letter-pretitle">From the bottom of my heart</div>
                 </div>
-                <div class="letter-body" id="letterBody">
-                    May your special day be overflowing with pure happiness, endless laughter, and all the sweetest memories! You bring so much joy and light to everyone around you. Here's to making this year your most unforgettable chapter yet! 🌟💖
-                </div>
+                <div class="letter-body" id="letterBody">I wanted to write you something real today, because a quick text just wouldn't be enough. It’s actually crazy to look back at 9th grade when we first met at coaching. I don't think either of us knew back then that we’d end up in such a good bond. Now we're halfway through 11th grade, and honestly, I can't imagine surviving the stress of school, exams, and everything else without you.
+
+You stopped being just a "best friend" to me a long time ago. You're my sister. Thank you for always understanding me even when I don't know how to explain things, for putting up with me, and for all those random, endless conversations that only make sense to us. You have this way of making everything feel a little lighter and easier to deal with.
+
+I really want you to have the best day today. You care so deeply about the people in your life, so today it's your turn to just be happy, celebrated, and completely stress-free. Whatever happens this year, no matter how tough things get, just know I've always got your back.
+
+Have the happiest birthday. You deserve the absolute best.</div>
                 <div class="letter-footer">
                     <div>
                         <div class="letter-from-title">Warm wishes</div>
-                        <div class="letter-signature" id="letterSignature">With Love, Everyone</div>
+                        <div class="letter-signature" id="letterSignature">With Love, Prabal</div>
                     </div>
                     <div class="letter-footer-actions">
                         <button type="button" class="btn-keepsake" id="btnSaveKeepsake" title="Download a keepsake birthday card PNG">
@@ -373,86 +368,134 @@
             </div>
         </section>
 
-        <!-- TAP-TO-REVEAL POLAROID GALLERY (NO CAPTIONS) -->
-        <section class="memory-gallery-section reveal-section" id="memoryGallerySection" aria-label="Birthday Photo Gallery">
+        <!-- INTERACTIVE STORY DECK & TRIBUTE REEL -->
+        <section class="memory-gallery-section reveal-section" id="memoryGallerySection" aria-label="Parul's Birthday Portraits">
             <div class="section-header-centered">
-                <h2 class="section-title">📸 Moments That Shine</h2>
-                <p class="section-subtitle">Tap each frosted Polaroid to reveal a photo — then tap again to view full size!</p>
+                <span class="section-eyebrow">JUST FOR YOU, PARUL</span>
+                <h2 class="section-title">Every Shade Of You ✨</h2>
+                <p class="section-subtitle">Tap to reveal each photo, then swipe through.</p>
             </div>
 
-            <div class="polaroid-grid">
-                <div class="polaroid-card is-locked" data-index="0" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 1">
-                    <div class="polaroid-frame">
-                        <div class="polaroid-photo-wrap">
-                            <img src="photos/photo1.jpg" alt="Parul memory 1" class="polaroid-img" loading="lazy">
-                            <div class="polaroid-lock-veil">
-                                <span class="veil-icon">✨</span>
-                                <span class="veil-text">Tap to Reveal</span>
-                            </div>
-                        </div>
-                        <div class="polaroid-chin">
-                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 1">💖</button>
-                        </div>
-                    </div>
-                </div>
+            <!-- 4-Segment Story Progress Bar -->
+            <div class="story-progress-row" id="storyProgressRow" aria-hidden="true">
+                <span class="story-seg is-active" data-seg="0"><i></i></span>
+                <span class="story-seg" data-seg="1"><i></i></span>
+                <span class="story-seg" data-seg="2"><i></i></span>
+                <span class="story-seg" data-seg="3"><i></i></span>
+            </div>
 
-                <div class="polaroid-card is-locked" data-index="1" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 2">
-                    <div class="polaroid-frame">
-                        <div class="polaroid-photo-wrap">
-                            <img src="photos/photo2.jpg" alt="Parul memory 2" class="polaroid-img" loading="lazy">
-                            <div class="polaroid-lock-veil">
-                                <span class="veil-icon">✨</span>
-                                <span class="veil-text">Tap to Reveal</span>
-                            </div>
-                        </div>
-                        <div class="polaroid-chin">
-                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 2">💖</button>
-                        </div>
-                    </div>
-                </div>
+            <!-- 3D Swipeable Portrait Deck -->
+            <div class="story-deck-stage" id="storyDeckStage">
+                <div class="deck-orbital-ring" aria-hidden="true"></div>
 
-                <div class="polaroid-card is-locked" data-index="2" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 3">
-                    <div class="polaroid-frame">
-                        <div class="polaroid-photo-wrap">
-                            <img src="photos/photo3.jpg" alt="Parul memory 3" class="polaroid-img" loading="lazy">
-                            <div class="polaroid-lock-veil">
-                                <span class="veil-icon">✨</span>
-                                <span class="veil-text">Tap to Reveal</span>
+                <div class="story-deck" id="storyDeck">
+                    <div class="story-card is-locked is-active" data-index="0" tabindex="0" role="button" aria-label="Tap to unveil portrait 1">
+                        <div class="story-ring">
+                            <div class="story-photo-wrap">
+                                <img src="photos/photo1.jpg" alt="Parul portrait 1" class="story-img">
+                                <div class="story-seal">
+                                    <span class="seal-star">✨</span>
+                                    <span class="seal-tap">Tap to Unveil</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="polaroid-chin">
-                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 3">💖</button>
-                        </div>
                     </div>
-                </div>
 
-                <div class="polaroid-card is-locked" data-index="3" tabindex="0" role="button" aria-label="Tap to reveal birthday photo 4">
-                    <div class="polaroid-frame">
-                        <div class="polaroid-photo-wrap">
-                            <img src="photos/photo4.jpg" alt="Parul memory 4" class="polaroid-img" loading="lazy">
-                            <div class="polaroid-lock-veil">
-                                <span class="veil-icon">✨</span>
-                                <span class="veil-text">Tap to Reveal</span>
+                    <div class="story-card is-locked" data-index="1" tabindex="0" role="button" aria-label="Tap to unveil portrait 2">
+                        <div class="story-ring">
+                            <div class="story-photo-wrap">
+                                <img src="photos/photo2.jpg" alt="Parul portrait 2" class="story-img">
+                                <div class="story-seal">
+                                    <span class="seal-star">✨</span>
+                                    <span class="seal-tap">Tap to Unveil</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="polaroid-chin">
-                            <button type="button" class="polaroid-heart-btn" aria-label="Send love to photo 4">💖</button>
+                    </div>
+
+                    <div class="story-card is-locked" data-index="2" tabindex="0" role="button" aria-label="Tap to unveil portrait 3">
+                        <div class="story-ring">
+                            <div class="story-photo-wrap">
+                                <img src="photos/photo3.jpg" alt="Parul portrait 3" class="story-img">
+                                <div class="story-seal">
+                                    <span class="seal-star">✨</span>
+                                    <span class="seal-tap">Tap to Unveil</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card is-locked" data-index="3" tabindex="0" role="button" aria-label="Tap to unveil portrait 4">
+                        <div class="story-ring">
+                            <div class="story-photo-wrap">
+                                <img src="photos/photo4.jpg" alt="Parul portrait 4" class="story-img">
+                                <div class="story-seal">
+                                    <span class="seal-star">✨</span>
+                                    <span class="seal-tap">Tap to Unveil</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Deck Navigation + Heart Bar -->
+            <div class="deck-nav-bar">
+                <button type="button" class="deck-nav-btn" id="btnDeckPrev" aria-label="Previous portrait">&#8249;</button>
+                <div class="deck-dots" id="deckDots">
+                    <button type="button" class="deck-dot is-active" data-dot="0" aria-label="Go to portrait 1">1</button>
+                    <button type="button" class="deck-dot" data-dot="1" aria-label="Go to portrait 2">2</button>
+                    <button type="button" class="deck-dot" data-dot="2" aria-label="Go to portrait 3">3</button>
+                    <button type="button" class="deck-dot" data-dot="3" aria-label="Go to portrait 4">4</button>
+                </div>
+                <button type="button" class="deck-nav-btn" id="btnDeckNext" aria-label="Next portrait">&#8250;</button>
+                <button type="button" class="deck-heart-btn" id="btnDeckHeart" aria-label="Send love">💖</button>
+            </div>
+
+            <p class="tribute-unlock-hint" id="tributeUnlockHint">
+                Unveil all 4 portraits (<span id="locketUnlockedCount">0</span>/4)
+            </p>
+
+            <div class="tribute-actions" id="tributeActions" hidden>
+                <button type="button" class="btn-action tribute-play-btn" id="btnPlayTribute">
+                    <span>▶</span> Play Story Reel
+                </button>
+                <button type="button" class="btn-action tribute-collage-btn" id="btnSaveCollage">
+                    <span>🖼️</span> Save 4-Photo Collage
+                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- FULL-SCREEN GLASSMORPHIC PHOTO LIGHTBOX -->
-    <div class="lightbox-overlay" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
-        <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Close photo view">&times;</button>
-        <button type="button" class="lightbox-nav prev" id="btnLightboxPrev" aria-label="Previous photo">&#8249;</button>
-        <div class="lightbox-frame">
-            <img src="" alt="Parul birthday photo" id="lightboxImg" class="lightbox-img">
+    <!-- FULL-SCREEN STORY REEL & SPOTLIGHT VIEWER -->
+    <div class="lightbox-overlay" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Parul Story Viewer">
+        <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Close spotlight view">&times;</button>
+
+        <div class="lightbox-story-bars" id="lightboxStoryBars" hidden>
+            <span class="lb-bar" data-lb="0"><i></i></span>
+            <span class="lb-bar" data-lb="1"><i></i></span>
+            <span class="lb-bar" data-lb="2"><i></i></span>
+            <span class="lb-bar" data-lb="3"><i></i></span>
         </div>
-        <button type="button" class="lightbox-nav next" id="btnLightboxNext" aria-label="Next photo">&#8250;</button>
+
+        <div class="lightbox-tribute-bar" id="lightboxTributeBar" hidden>
+            <span>✨ Happy Birthday, Parul</span>
+            <strong id="lightboxStepCount">1 / 4</strong>
+        </div>
+
+        <div class="lightbox-stage">
+            <div class="lightbox-halo" aria-hidden="true"></div>
+            <div class="lightbox-frame">
+                <img src="" alt="Parul portrait" id="lightboxImg" class="lightbox-img">
+            </div>
+        </div>
+
+        <div class="lightbox-controls">
+            <button type="button" class="lightbox-nav prev" id="btnLightboxPrev" aria-label="Previous portrait">&#8249;</button>
+            <button type="button" class="lightbox-heart-btn" id="btnLightboxHeart" aria-label="Send birthday love">💖</button>
+            <button type="button" class="lightbox-nav next" id="btnLightboxNext" aria-label="Next portrait">&#8250;</button>
+        </div>
     </div>
 
     <!-- TOAST NOTIFICATION -->

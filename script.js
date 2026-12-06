@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const entranceOverlay = document.getElementById('entranceOverlay');
     const entranceGiftIcon = document.getElementById('entranceGiftIcon');
     const entranceTag = document.getElementById('entranceTag');
-    const entranceName = document.getElementById('entranceName');
     const btnOpenSurprise = document.getElementById('btnOpenSurprise');
     const starfieldCanvas = document.getElementById('starfieldCanvas');
     const celebrationCanvas = document.getElementById('celebrationCanvas');
@@ -52,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const parchmentLetter = document.getElementById('parchmentLetter');
     const letterSealOverlay = document.getElementById('letterSealOverlay');
     const btnBreakSeal = document.getElementById('btnBreakSeal');
-    const sealRecipientName = document.getElementById('sealRecipientName');
     const btnSaveKeepsake = document.getElementById('btnSaveKeepsake');
     const footerName = document.getElementById('footerName');
 
@@ -63,17 +61,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const scratchStatusText = document.getElementById('scratchStatusText');
     const btnResetScratch = document.getElementById('btnResetScratch');
 
-    // Flip Cards & Polaroid Gallery Elements
+    // Flip Cards & Story Deck Gallery Elements
     const flipCards = document.querySelectorAll('.flip-card');
     const flipMsg1 = document.getElementById('flipMsg1');
     const flipMsg2 = document.getElementById('flipMsg2');
     const flipMsg3 = document.getElementById('flipMsg3');
-    const polaroidCards = document.querySelectorAll('.polaroid-card');
+    const storyDeckStage = document.getElementById('storyDeckStage');
+    const storyCards = document.querySelectorAll('.story-card');
+    const storySegs = document.querySelectorAll('.story-seg');
+    const deckDots = document.querySelectorAll('.deck-dot');
+    const btnDeckPrev = document.getElementById('btnDeckPrev');
+    const btnDeckNext = document.getElementById('btnDeckNext');
+    const btnDeckHeart = document.getElementById('btnDeckHeart');
+    const locketUnlockedCountEl = document.getElementById('locketUnlockedCount');
+    const tributeUnlockHint = document.getElementById('tributeUnlockHint');
+    const tributeActions = document.getElementById('tributeActions');
+    const btnPlayTribute = document.getElementById('btnPlayTribute');
+    const btnSaveCollage = document.getElementById('btnSaveCollage');
     const photoLightbox = document.getElementById('photoLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxStoryBars = document.getElementById('lightboxStoryBars');
+    const lbBars = document.querySelectorAll('.lb-bar');
+    const lightboxTributeBar = document.getElementById('lightboxTributeBar');
+    const lightboxStepCount = document.getElementById('lightboxStepCount');
     const btnCloseLightbox = document.getElementById('btnCloseLightbox');
     const btnLightboxPrev = document.getElementById('btnLightboxPrev');
     const btnLightboxNext = document.getElementById('btnLightboxNext');
+    const btnLightboxHeart = document.getElementById('btnLightboxHeart');
 
     // Personalization Elements
     const recipientNameEl = document.getElementById('recipientName');
@@ -90,8 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Default Content
     const DEFAULT_NAME = 'Parul';
-    const DEFAULT_SENDER = 'With Love, Everyone';
-    const DEFAULT_MSG = `May your special day be overflowing with pure happiness, endless laughter, and all the sweetest memories! You bring so much joy and light to everyone around you. Here's to making this year your most unforgettable chapter yet! 🌟💖`;
+    const DEFAULT_SENDER = 'With Love, Prabal';
+    const DEFAULT_MSG = `I wanted to write you something real today, because a quick text just wouldn't be enough. It’s actually crazy to look back at 9th grade when we first met at coaching. I don't think either of us knew back then that we’d end up in such a good bond. Now we're halfway through 11th grade, and honestly, I can't imagine surviving the stress of school, exams, and everything else without you.\n\nYou stopped being just a "best friend" to me a long time ago. You're my sister. Thank you for always understanding me even when I don't know how to explain things, for putting up with me, and for all those random, endless conversations that only make sense to us. You have this way of making everything feel a little lighter and easier to deal with.\n\nI really want you to have the best day today. You care so deeply about the people in your life, so today it's your turn to just be happy, celebrated, and completely stress-free. Whatever happens this year, no matter how tough things get, just know I've always got your back.\n\nHave the happiest birthday. You deserve the absolute best.`;
     const DEFAULT_GIFT = '🎁 One Favorite Treat, Dessert Date & Endless Wishes — Redeemable Anytime! 💖';
     const DEFAULT_CARDS = [
         'Your smile effortlessly brightens every single room you walk into — never stop shining!',
@@ -163,11 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 1. PERSONALIZATION & URL PARSING ---
     function syncRecipientViews(name, age, from, msg, gift, c1, c2, c3) {
         recipientNameEl.textContent = name;
-        if (entranceName) entranceName.textContent = name;
         if (entranceTag) entranceTag.textContent = `Special Delivery For ${name}`;
-        if (sealRecipientName) sealRecipientName.textContent = name;
         if (footerName) footerName.textContent = name;
-        letterToEl.textContent = `Dearest ${name},`;
+        letterToEl.textContent = 'My Dear Sister';
         letterBodyEl.textContent = msg;
         letterSignatureEl.textContent = from;
         if (scratchRewardText) scratchRewardText.textContent = gift;
@@ -250,8 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         triggerMassiveConfetti();
         triggerFireworksDisplay(3);
-        const activeName = recipientNameEl.textContent || DEFAULT_NAME;
-        cakeFeedback.textContent = `🎉 Make a wish, ${activeName}, and blow out the candles! 🎂`;
+        cakeFeedback.textContent = "🎉 Make a wish and blow out the candles! 🎂";
     }
 
     btnOpenSurprise.addEventListener('click', openBirthdaySurprise);
@@ -299,36 +310,6 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(muted ? 'Audio muted' : 'Audio unmuted');
         });
     }
-
-    // Quick cheer pills with themed particle bursts
-    document.querySelectorAll('.cheer-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            const cheerType = pill.getAttribute('data-cheer');
-            if (window.birthdayAudio) {
-                window.birthdayAudio.playBubbleSound();
-                window.birthdayAudio.playCelebrationFanfare();
-            }
-
-            const rect = pill.getBoundingClientRect();
-            const burstX = rect.left + rect.width / 2;
-            const burstY = rect.top;
-
-            if (cheerType === 'love') {
-                triggerEmojiBurst(burstX, burstY, ['💖', '💕', '💗', '✨', '🥰']);
-            } else if (cheerType === 'cake') {
-                triggerEmojiBurst(burstX, burstY, ['🍰', '🧁', '🍓', '🎂', '🍭']);
-            } else if (cheerType === 'cheers') {
-                triggerEmojiBurst(burstX, burstY, ['🥂', '✨', '⭐', '🍾', '🎉']);
-            } else if (cheerType === 'dance') {
-                triggerEmojiBurst(burstX, burstY, ['🎵', '🎶', '💃', '🕺', '✨']);
-            } else {
-                triggerConfettiBurst(burstX, burstY, 70);
-                triggerFirework(burstX, burstY - 80);
-            }
-
-            showToast(`Sent cheer: ${pill.textContent}! 🥳`);
-        });
-    });
 
     // --- 3. CAKE & CANDLE INTERACTIONS ---
     function extinguishAllCandles() {
@@ -650,33 +631,69 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Glass card panel for message
+        const panelTop = age ? 550 : 500;
+        const panelHeight = age ? 565 : 615;
         ctx.fillStyle = isLight ? 'rgba(255,255,255,0.68)' : 'rgba(255,255,255,0.07)';
-        ctx.fillRect(110, 575, 860, 520);
+        ctx.fillRect(96, panelTop, 888, panelHeight);
         ctx.strokeStyle = isLight ? 'rgba(225,29,72,0.28)' : 'rgba(251,191,36,0.35)';
         ctx.lineWidth = 2;
-        ctx.strokeRect(110, 575, 860, 520);
+        ctx.strokeRect(96, panelTop, 888, panelHeight);
 
-        // Word-wrap message
-        ctx.fillStyle = mainText;
-        ctx.font = 'italic 34px Outfit, sans-serif';
-        const words = msg.split(/\s+/);
-        const lines = [];
-        let line = '';
-        for (const w of words) {
-            const test = line ? `${line} ${w}` : w;
-            if (ctx.measureText(test).width > 760) {
-                lines.push(line);
-                line = w;
-            } else {
-                line = test;
-            }
+        // Word-wrap message across paragraphs and fit font size cleanly inside panel
+        const paragraphs = msg.split(/\n+/).map(p => p.trim()).filter(Boolean);
+        const maxTextWidth = 808;
+        const maxTextHeight = panelHeight - 64;
+        let fontSize = 32;
+
+        const layoutParagraphs = (size) => {
+            ctx.font = `italic ${size}px Outfit, sans-serif`;
+            const lineH = Math.round(size * 1.38);
+            const paraGap = Math.round(size * 0.55);
+            const blocks = [];
+            let totalH = 0;
+
+            paragraphs.forEach((para, pIdx) => {
+                const words = para.split(/\s+/);
+                const lines = [];
+                let line = '';
+                for (const w of words) {
+                    const test = line ? `${line} ${w}` : w;
+                    if (ctx.measureText(test).width > maxTextWidth && line) {
+                        lines.push(line);
+                        line = w;
+                    } else {
+                        line = test;
+                    }
+                }
+                if (line) lines.push(line);
+                blocks.push(lines);
+                totalH += lines.length * lineH + (pIdx < paragraphs.length - 1 ? paraGap : 0);
+            });
+
+            return { blocks, lineH, paraGap, totalH };
+        };
+
+        let layout = layoutParagraphs(fontSize);
+        while (layout.totalH > maxTextHeight && fontSize > 18) {
+            fontSize -= 1;
+            layout = layoutParagraphs(fontSize);
         }
-        if (line) lines.push(line);
 
-        const startY = 665;
-        lines.slice(0, 8).forEach((l, idx) => {
-            ctx.fillText(l, 540, startY + idx * 48);
-        });
+        ctx.fillStyle = mainText;
+        ctx.font = `italic ${fontSize}px Outfit, sans-serif`;
+        ctx.textAlign = 'center';
+        let cursorY = panelTop + Math.max(46, (panelHeight - layout.totalH) / 2 + fontSize * 0.85);
+        const panelBottom = panelTop + panelHeight - 24;
+
+        for (let pIdx = 0; pIdx < layout.blocks.length; pIdx++) {
+            for (const l of layout.blocks[pIdx]) {
+                if (cursorY <= panelBottom) {
+                    ctx.fillText(l, 540, cursorY);
+                }
+                cursorY += layout.lineH;
+            }
+            cursorY += layout.paraGap;
+        }
 
         ctx.fillStyle = mutedText;
         ctx.font = 'bold 26px Outfit, sans-serif';
@@ -692,13 +709,40 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillText(`Celebrated on ${dateLabel}`, 540, 1255);
 
         const safeName = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'birthday';
-        const link = document.createElement('a');
-        link.download = `happy-birthday-${safeName}.png`;
-        link.href = cardCanvas.toDataURL('image/png');
-        link.click();
+        saveCanvasPng(cardCanvas, `happy-birthday-${safeName}.png`, `📸 Saved keepsake card for ${name}! 💖`);
+    }
 
-        if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
-        showToast(`📸 Saved keepsake card for ${name}! 💖`);
+    function saveCanvasPng(canvasEl, filename, successMsg) {
+        const triggerDownload = (href, revokeAfter = false) => {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = href;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (revokeAfter) {
+                setTimeout(() => URL.revokeObjectURL(href), 1500);
+            }
+            if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
+            showToast(successMsg);
+        };
+
+        try {
+            if (canvasEl.toBlob) {
+                canvasEl.toBlob((blob) => {
+                    if (blob) {
+                        triggerDownload(URL.createObjectURL(blob), true);
+                    } else {
+                        triggerDownload(canvasEl.toDataURL('image/png'));
+                    }
+                }, 'image/png');
+            } else {
+                triggerDownload(canvasEl.toDataURL('image/png'));
+            }
+        } catch (err) {
+            console.warn('PNG export blocked on local file:// origin:', err);
+            showToast('📸 Open via your shared https:// link to download the collage!');
+        }
     }
 
     if (btnSaveKeepsake) {
@@ -889,95 +933,391 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Tap-to-Reveal 4-Photo Polaroid Gallery & Lightbox
-    const polaroidSources = Array.from(polaroidCards).map(card => {
-        const img = card.querySelector('.polaroid-img');
-        return img ? img.getAttribute('src') : '';
-    });
+    // Interactive Story Deck, Mobile Story Reel & 4-Photo Collage Export
+    const storyImgEls = Array.from(storyCards).map(card => card.querySelector('.story-img'));
+    const storySources = storyImgEls.map(img => (img ? img.getAttribute('src') : ''));
+    let activeDeckIdx = 0;
+    let deckTouchStartX = 0;
+    let tributeTimer = null;
+    let touchStartX = 0;
 
-    function openLightbox(idx) {
-        if (!photoLightbox || !lightboxImg || !polaroidSources[idx]) return;
+    function renderDeckPositions() {
+        const total = storyCards.length;
+        if (!total) return;
+        storyCards.forEach((card, idx) => {
+            card.classList.remove('is-active', 'is-next', 'is-prev', 'is-back');
+            const offset = (idx - activeDeckIdx + total) % total;
+            if (offset === 0) card.classList.add('is-active');
+            else if (offset === 1) card.classList.add('is-next');
+            else if (offset === total - 1) card.classList.add('is-prev');
+            else card.classList.add('is-back');
+        });
+        deckDots.forEach((dot, idx) => {
+            dot.classList.toggle('is-active', idx === activeDeckIdx);
+            const card = storyCards[idx];
+            if (card) dot.classList.toggle('is-revealed', !card.classList.contains('is-locked'));
+        });
+        storySegs.forEach((seg, idx) => {
+            seg.classList.toggle('is-active', idx === activeDeckIdx);
+            const card = storyCards[idx];
+            if (card) seg.classList.toggle('is-revealed', !card.classList.contains('is-locked'));
+        });
+    }
+
+    function goToDeckCard(idx) {
+        const total = storyCards.length;
+        if (!total) return;
+        activeDeckIdx = ((idx % total) + total) % total;
+        renderDeckPositions();
+    }
+
+    function updateStoryProgressBars(activeStep, isTribute) {
+        if (!lightboxStoryBars) return;
+        lightboxStoryBars.hidden = !isTribute;
+        lbBars.forEach((bar, i) => {
+            bar.classList.remove('is-done', 'is-running');
+            void bar.offsetWidth; // restart CSS progress animation cleanly
+            if (!isTribute) return;
+            if (i < activeStep) bar.classList.add('is-done');
+            else if (i === activeStep) bar.classList.add('is-running');
+        });
+    }
+
+    function stopTributeReel() {
+        if (tributeTimer) {
+            clearInterval(tributeTimer);
+            tributeTimer = null;
+        }
+        if (lightboxTributeBar) lightboxTributeBar.hidden = true;
+        if (lightboxStoryBars) lightboxStoryBars.hidden = true;
+    }
+
+    function openLightbox(idx, isTribute = false) {
+        if (!photoLightbox || !lightboxImg || !storySources[idx]) return;
         activeLightboxIdx = idx;
-        lightboxImg.src = polaroidSources[idx];
+        lightboxImg.src = storySources[idx];
+        if (lightboxStepCount) lightboxStepCount.textContent = `${idx + 1} / ${storySources.length}`;
+        if (lightboxTributeBar) lightboxTributeBar.hidden = !isTribute;
+        updateStoryProgressBars(idx, isTribute);
         photoLightbox.classList.add('active');
         document.body.classList.add('modal-open');
     }
 
     function closeLightbox() {
+        stopTributeReel();
         if (!photoLightbox) return;
         photoLightbox.classList.remove('active');
         document.body.classList.remove('modal-open');
     }
 
     function stepLightbox(dir) {
-        const unlockedIndices = Array.from(polaroidCards)
+        const unlockedIndices = Array.from(storyCards)
             .filter(c => !c.classList.contains('is-locked'))
             .map(c => parseInt(c.getAttribute('data-index'), 10));
         if (unlockedIndices.length === 0) return;
         const curPos = unlockedIndices.indexOf(activeLightboxIdx);
         const nextPos = (curPos + dir + unlockedIndices.length) % unlockedIndices.length;
-        openLightbox(unlockedIndices[nextPos]);
+        openLightbox(unlockedIndices[nextPos], Boolean(tributeTimer));
     }
 
-    polaroidCards.forEach(card => {
-        const idx = parseInt(card.getAttribute('data-index'), 10);
-        const heartBtn = card.querySelector('.polaroid-heart-btn');
+    function startTributeReel() {
+        stopTributeReel();
+        let step = 0;
+        openLightbox(0, true);
+        if (window.birthdayAudio) {
+            window.birthdayAudio.playLocketChime(0);
+            if (!window.birthdayAudio.isPlaying) {
+                window.birthdayAudio.playBirthdaySong();
+            }
+        }
+        triggerFireworksDisplay(2);
 
-        if (heartBtn) {
-            heartBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
-                const rect = heartBtn.getBoundingClientRect();
-                triggerEmojiBurst(rect.left + rect.width / 2, rect.top, ['💖', '💕', '✨', '🥰'], 14);
-            });
+        tributeTimer = setInterval(() => {
+            step++;
+            if (step >= storySources.length) {
+                stopTributeReel();
+                if (window.birthdayAudio) window.birthdayAudio.playCelebrationFanfare();
+                triggerMassiveConfetti();
+                triggerFireworksDisplay(3);
+                showToast(`👑 Happy Birthday, ${DEFAULT_NAME}! Always shine! ✨`);
+                return;
+            }
+            openLightbox(step, true);
+            if (window.birthdayAudio) window.birthdayAudio.playLocketChime(step);
+        }, 2600);
+    }
+
+    function downloadCollagePoster() {
+        const name = recipientNameEl.textContent.trim() || DEFAULT_NAME;
+        const theme = themes[currentThemeIdx] || 'galaxy';
+        const loadedImgs = storyImgEls.filter(img => img && img.complete && img.naturalWidth > 0);
+        if (loadedImgs.length < 4) {
+            showToast('⏳ Portraits are still loading, try again in a second!');
+            return;
         }
 
-        function handlePolaroidActivate() {
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1440;
+        const ctx = c.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1440);
+        if (theme === 'rosegold') {
+            bg.addColorStop(0, '#fff1f2');
+            bg.addColorStop(0.5, '#fecdd3');
+            bg.addColorStop(1, '#fda4af');
+        } else if (theme === 'carnival') {
+            bg.addColorStop(0, '#0369a1');
+            bg.addColorStop(0.55, '#0f172a');
+            bg.addColorStop(1, '#020617');
+        } else {
+            bg.addColorStop(0, '#1e1b4b');
+            bg.addColorStop(0.55, '#0f172a');
+            bg.addColorStop(1, '#030712');
+        }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1440);
+
+        const isLight = theme === 'rosegold';
+        const mainText = isLight ? '#4c0519' : '#f8fafc';
+        const mutedText = isLight ? '#881337' : '#cbd5e1';
+        const gold = isLight ? '#b45309' : '#fbbf24';
+        const pink = isLight ? '#e11d48' : '#ec4899';
+
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(44, 44, 992, 1352);
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.55;
+        ctx.strokeRect(58, 58, 964, 1324);
+        ctx.globalAlpha = 1;
+
+        for (let i = 0; i < 55; i++) {
+            ctx.fillStyle = i % 2 === 0 ? gold : pink;
+            ctx.globalAlpha = 0.25 + (i % 4) * 0.15;
+            ctx.beginPath();
+            ctx.arc(80 + ((i * 211) % 920), 80 + ((i * 337) % 1280), (i % 3) + 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 28px Outfit, sans-serif';
+        ctx.fillText('✨ HAPPY BIRTHDAY ✨', 540, 130);
+
+        ctx.fillStyle = mainText;
+        ctx.font = '900 84px "Playfair Display", Georgia, serif';
+        ctx.fillText(name, 540, 222);
+
+        const centers = [
+            { x: 325, y: 505 },
+            { x: 755, y: 505 },
+            { x: 325, y: 945 },
+            { x: 755, y: 945 }
+        ];
+        const radius = 180;
+
+        ctx.save();
+        ctx.strokeStyle = gold;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centers[0].x, centers[0].y);
+        ctx.lineTo(centers[1].x, centers[1].y);
+        ctx.lineTo(centers[3].x, centers[3].y);
+        ctx.lineTo(centers[2].x, centers[2].y);
+        ctx.closePath();
+        ctx.moveTo(centers[0].x, centers[0].y);
+        ctx.lineTo(centers[3].x, centers[3].y);
+        ctx.moveTo(centers[1].x, centers[1].y);
+        ctx.lineTo(centers[2].x, centers[2].y);
+        ctx.stroke();
+        ctx.restore();
+
+        centers.forEach((pt, idx) => {
+            const img = storyImgEls[idx];
+            if (!img) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+
+            const scale = 1.13;
+            const drawSize = radius * 2 * scale;
+            ctx.drawImage(img, pt.x - drawSize / 2, pt.y - drawSize / 2, drawSize, drawSize);
+            ctx.restore();
+
+            const ringGrad = ctx.createLinearGradient(pt.x - radius, pt.y - radius, pt.x + radius, pt.y + radius);
+            ringGrad.addColorStop(0, gold);
+            ringGrad.addColorStop(0.5, pink);
+            ringGrad.addColorStop(1, '#fde68a');
+            ctx.strokeStyle = ringGrad;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, radius + 3, 0, Math.PI * 2);
+            ctx.stroke();
+        });
+
+        ctx.fillStyle = isLight ? '#fff1f2' : '#0f172a';
+        ctx.beginPath();
+        ctx.arc(540, 725, 42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.font = '40px sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('👑', 540, 727);
+        ctx.textBaseline = 'alphabetic';
+
+        ctx.fillStyle = pink;
+        ctx.font = 'italic bold 48px Caveat, cursive, sans-serif';
+        ctx.fillText('Always Shine Bright!', 540, 1255);
+
+        const dateLabel = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+        ctx.fillStyle = mutedText;
+        ctx.font = '600 22px Outfit, sans-serif';
+        ctx.fillText(dateLabel, 540, 1315);
+
+        const safeName = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'birthday';
+        saveCanvasPng(c, `${safeName}-birthday-collage.png`, `🖼️ Saved 4-photo birthday collage for ${name}! ✨`);
+    }
+
+    storyCards.forEach(card => {
+        const idx = parseInt(card.getAttribute('data-index'), 10);
+
+        function handleStoryCardActivate() {
+            if (idx !== activeDeckIdx) {
+                goToDeckCard(idx);
+                return;
+            }
             if (card.classList.contains('is-locked')) {
                 card.classList.remove('is-locked');
-                card.setAttribute('aria-label', `View birthday photo ${idx + 1} full size`);
-                if (window.birthdayAudio) window.birthdayAudio.playCardFlipSound();
+                card.setAttribute('aria-label', `Open portrait ${idx + 1} full screen`);
+
+                const remaining = document.querySelectorAll('.story-card.is-locked').length;
+                const unlockedCount = storyCards.length - remaining;
+                if (locketUnlockedCountEl) locketUnlockedCountEl.textContent = unlockedCount;
+                if (window.birthdayAudio) window.birthdayAudio.playLocketChime(unlockedCount - 1);
+
+                renderDeckPositions();
 
                 const rect = card.getBoundingClientRect();
-                triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+                triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
 
-                const remaining = document.querySelectorAll('.polaroid-card.is-locked').length;
                 if (remaining === 0) {
+                    if (storyDeckStage) storyDeckStage.classList.add('all-unlocked');
+                    if (tributeUnlockHint) tributeUnlockHint.textContent = '✨ All 4 portraits unveiled — play your Story Reel or save your collage!';
+                    if (tributeActions) tributeActions.hidden = false;
                     unlockSurprise('memories');
-                    triggerFireworksDisplay(2);
-                    showToast('📸 All 4 birthday memories revealed! Tap any photo to zoom! 💖');
+                    triggerFireworksDisplay(3);
+                    showToast('✨ All 4 portraits unveiled! Story Reel ready! 💖');
                 } else {
-                    showToast(`📸 Memory ${idx + 1} revealed! (${4 - remaining}/4) ✨`);
+                    showToast(`✨ ${unlockedCount}/4 unveiled — swipe or tap next!`);
                 }
             } else {
                 if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
-                openLightbox(idx);
+                openLightbox(idx, false);
             }
         }
 
-        card.addEventListener('click', handlePolaroidActivate);
+        card.addEventListener('click', handleStoryCardActivate);
         card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                handlePolaroidActivate();
+                handleStoryCardActivate();
             }
         });
     });
 
+    if (btnDeckPrev) btnDeckPrev.addEventListener('click', () => goToDeckCard(activeDeckIdx - 1));
+    if (btnDeckNext) btnDeckNext.addEventListener('click', () => goToDeckCard(activeDeckIdx + 1));
+    deckDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const idx = parseInt(dot.getAttribute('data-dot'), 10);
+            goToDeckCard(idx);
+        });
+    });
+
+    if (btnDeckHeart) {
+        btnDeckHeart.addEventListener('click', () => {
+            if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
+            const rect = btnDeckHeart.getBoundingClientRect();
+            triggerEmojiBurst(rect.left + rect.width / 2, rect.top, ['💖', '💕', '✨', '👑', '🥰'], 16);
+        });
+    }
+
+    if (storyDeckStage) {
+        storyDeckStage.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 1) {
+                deckTouchStartX = e.touches[0].clientX;
+            }
+        }, { passive: true });
+        storyDeckStage.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+            const dx = e.changedTouches[0].clientX - deckTouchStartX;
+            if (Math.abs(dx) > 40) {
+                goToDeckCard(activeDeckIdx + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    renderDeckPositions();
+
+    if (btnPlayTribute) btnPlayTribute.addEventListener('click', startTributeReel);
+    if (btnSaveCollage) btnSaveCollage.addEventListener('click', downloadCollagePoster);
     if (btnCloseLightbox) btnCloseLightbox.addEventListener('click', closeLightbox);
-    if (btnLightboxPrev) btnLightboxPrev.addEventListener('click', () => stepLightbox(-1));
-    if (btnLightboxNext) btnLightboxNext.addEventListener('click', () => stepLightbox(1));
+    if (btnLightboxPrev) {
+        btnLightboxPrev.addEventListener('click', () => {
+            stopTributeReel();
+            stepLightbox(-1);
+        });
+    }
+    if (btnLightboxNext) {
+        btnLightboxNext.addEventListener('click', () => {
+            stopTributeReel();
+            stepLightbox(1);
+        });
+    }
+    if (btnLightboxHeart) {
+        btnLightboxHeart.addEventListener('click', () => {
+            if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
+            const rect = btnLightboxHeart.getBoundingClientRect();
+            triggerEmojiBurst(rect.left + rect.width / 2, rect.top, ['💖', '💕', '✨', '👑', '🥰'], 18);
+        });
+    }
+
     if (photoLightbox) {
         photoLightbox.addEventListener('click', (e) => {
             if (e.target === photoLightbox) closeLightbox();
         });
+        photoLightbox.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 1) {
+                touchStartX = e.touches[0].clientX;
+            }
+        }, { passive: true });
+        photoLightbox.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 45) {
+                stopTributeReel();
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
     }
 
     window.addEventListener('keydown', (e) => {
         if (!photoLightbox || !photoLightbox.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();
-        else if (e.key === 'ArrowLeft') stepLightbox(-1);
-        else if (e.key === 'ArrowRight') stepLightbox(1);
+        else if (e.key === 'ArrowLeft') {
+            stopTributeReel();
+            stepLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+            stopTributeReel();
+            stepLightbox(1);
+        }
     });
 
     // --- 6. ADVANCED PARTICLE SYSTEM (Starfield, Confetti & Fireworks) ---
@@ -1385,7 +1725,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.addEventListener('pointerdown', (e) => {
-        if (isSparklerActive && !e.target.closest('button, select, input, textarea, a, .candle, .entrance-card, .cake-stage, #scratchCanvas, .flip-card, .polaroid-card, .lightbox-overlay')) {
+        if (isSparklerActive && !e.target.closest('button, select, input, textarea, a, .candle, .entrance-card, .cake-stage, #scratchCanvas, .flip-card, .story-card, .lightbox-overlay')) {
             isMouseDown = true;
             addSparklerPoint(e.clientX, e.clientY);
         }
@@ -1624,7 +1964,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Global tap/click to pop balloon (non-blocking for interactive controls)
     window.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button, select, input, textarea, a, .candle, .entrance-card, .cake-stage, .cheer-pill, #scratchCanvas, .flip-card, .wax-seal-btn, .letter-seal-overlay, .polaroid-card, .lightbox-overlay')) {
+        if (e.target.closest('button, select, input, textarea, a, .candle, .entrance-card, .cake-stage, .cheer-pill, #scratchCanvas, .flip-card, .wax-seal-btn, .letter-seal-overlay, .story-card, .lightbox-overlay')) {
             return;
         }
 
