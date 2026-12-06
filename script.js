@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const DEFAULT_NAME = 'Parul';
     const DEFAULT_SENDER = 'With Love, Prabal';
     const DEFAULT_MSG = `I wanted to write you something real today, because a quick text just wouldn't be enough. It’s actually crazy to look back at 9th grade when we first met at coaching. I don't think either of us knew back then that we’d end up in such a good bond. Now we're halfway through 11th grade, and honestly, I can't imagine surviving the stress of school, exams, and everything else without you.\n\nYou stopped being just a "best friend" to me a long time ago. You're my sister. Thank you for always understanding me even when I don't know how to explain things, for putting up with me, and for all those random, endless conversations that only make sense to us. You have this way of making everything feel a little lighter and easier to deal with.\n\nI really want you to have the best day today. You care so deeply about the people in your life, so today it's your turn to just be happy, celebrated, and completely stress-free. Whatever happens this year, no matter how tough things get, just know I've always got your back.\n\nHave the happiest birthday. You deserve the absolute best.`;
-    const DEFAULT_GIFT = '🎁 One Favorite Treat, Dessert Date & Endless Wishes — Redeemable Anytime! 💖';
+    const DEFAULT_GIFT = '🎵 Your personal ad-free music gift — stream on LiMusic or download the Android app below! 💖';
     const DEFAULT_CARDS = [
         'Your smile effortlessly brightens every single room you walk into — never stop shining!',
         'Your kindness, warmth, and laughter make every ordinary moment feel like a cherished memory.',
@@ -941,14 +941,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Interactive Story Deck, Mobile Story Reel & 4-Photo Collage Export
     const storyImgEls = Array.from(storyCards).map(card => card.querySelector('.story-img'));
+    const storySources = storyImgEls.map(img => (img ? img.getAttribute('src') : ''));
+
     storyImgEls.forEach((img, i) => {
         if (!img) return;
+        const n = i + 1;
+        const candidates = [
+            `photos/Photo${n}.jpg`,
+            `photos/photo${n}.JPG`,
+            `photos/Photo${n}.JPG`,
+            `photos/photo${n}.jpeg`,
+            `photos/Photo${n}.jpeg`,
+            `photos/photo${n}.png`,
+            `Photos/photo${n}.jpg`,
+            `Photos/Photo${n}.jpg`,
+            `Photos/photo${n}.JPG`
+        ];
+        let attempt = 0;
+
+        img.addEventListener('load', () => {
+            const loadedSrc = img.getAttribute('src');
+            if (loadedSrc) storySources[i] = loadedSrc;
+            if (storyCards[i]) storyCards[i].classList.remove('is-img-error');
+            const errEl = storyCards[i] && storyCards[i].querySelector('.story-error-msg');
+            if (errEl) errEl.remove();
+        });
+
         img.addEventListener('error', () => {
-            const tapLabel = storyCards[i] && storyCards[i].querySelector('.seal-tap');
-            if (tapLabel) tapLabel.textContent = 'Photo Missing';
+            if (attempt < candidates.length) {
+                const nextSrc = candidates[attempt++];
+                img.src = nextSrc;
+                return;
+            }
+            const card = storyCards[i];
+            if (!card) return;
+            card.classList.add('is-img-error');
+            const tapLabel = card.querySelector('.seal-tap');
+            if (tapLabel) tapLabel.textContent = 'Photo Not Found';
+            const wrap = card.querySelector('.story-photo-wrap');
+            if (wrap && !wrap.querySelector('.story-error-msg')) {
+                const errBox = document.createElement('div');
+                errBox.className = 'story-error-msg';
+                errBox.innerHTML = `<strong>📸 Photo ${n} missing</strong><span>Make sure the <code>photos/</code> folder is uploaded with this site.</span>`;
+                wrap.appendChild(errBox);
+            }
         });
     });
-    const storySources = storyImgEls.map(img => (img ? img.getAttribute('src') : ''));
     let activeDeckIdx = 0;
     let deckTouchStartX = 0;
     let deckTouchStartY = 0;
@@ -1007,9 +1045,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lightboxStoryBars) lightboxStoryBars.hidden = true;
     }
 
+    if (lightboxImg) {
+        lightboxImg.addEventListener('load', () => {
+            lightboxImg.style.opacity = '1';
+            const frame = lightboxImg.parentElement;
+            const errEl = frame && frame.querySelector('.story-error-msg');
+            if (errEl) errEl.remove();
+        });
+        lightboxImg.addEventListener('error', () => {
+            lightboxImg.style.opacity = '0';
+            const frame = lightboxImg.parentElement;
+            if (frame && !frame.querySelector('.story-error-msg')) {
+                const errBox = document.createElement('div');
+                errBox.className = 'story-error-msg';
+                errBox.innerHTML = `<strong>📸 Photo not found</strong><span>Check that <code>${lightboxImg.getAttribute('src') || 'photos/photo1.jpg'}</code> is uploaded to your host.</span>`;
+                frame.appendChild(errBox);
+            }
+        });
+    }
+
     function openLightbox(idx, isTribute = false) {
         if (!photoLightbox || !lightboxImg || !storySources[idx]) return;
         activeLightboxIdx = idx;
+        lightboxImg.style.opacity = '1';
         lightboxImg.src = storySources[idx];
         if (lightboxStepCount) lightboxStepCount.textContent = `${idx + 1} / ${storySources.length}`;
         if (lightboxTributeBar) lightboxTributeBar.hidden = !isTribute;
