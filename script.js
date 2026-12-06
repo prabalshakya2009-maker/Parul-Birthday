@@ -955,7 +955,12 @@ document.addEventListener('DOMContentLoaded', () => {
             `photos/photo${n}.png`,
             `Photos/photo${n}.jpg`,
             `Photos/Photo${n}.jpg`,
-            `Photos/photo${n}.JPG`
+            `Photos/photo${n}.JPG`,
+            `photo${n}.jpg`,
+            `Photo${n}.jpg`,
+            `photo${n}.JPG`,
+            `photo${n}.jpeg`,
+            `photo${n}.png`
         ];
         let attempt = 0;
 
