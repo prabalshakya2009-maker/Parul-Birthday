@@ -105,8 +105,6 @@ html, body {
     min-height: 100dvh;
     font-family: var(--font-heading);
     background: var(--bg-base);
-    background-image: var(--bg-gradient);
-    background-attachment: fixed;
     color: var(--text-main);
     overflow-x: hidden !important;
     position: relative;
@@ -128,13 +126,15 @@ body.sparkler-active {
     -webkit-user-select: none;
 }
 
-/* Ambient Aurora Glow Orbs */
+/* Ambient Aurora Glow Orbs + Fixed Gradient Layer (smooth on mobile Safari/Chrome) */
 .aurora-backdrop {
     position: fixed;
     inset: 0;
+    background-image: var(--bg-gradient);
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    transition: opacity 0.6s ease;
 }
 
 .aurora-orb {
@@ -191,18 +191,20 @@ body.sparkler-active {
     z-index: 60;
 }
 
-/* ----------------- ENTRANCE SURPRISE OVERLAY ----------------- */
+/* Entrance overlay scroll safety for compact phone screens */
 .entrance-overlay {
     position: fixed;
     inset: 0;
     background: rgba(3, 7, 18, 0.92);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
     transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
-    padding: 1.5rem;
+    padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
 .entrance-overlay.hidden {
@@ -219,6 +221,7 @@ body.sparkler-active {
     padding: 3rem 2.5rem;
     max-width: 480px;
     width: 100%;
+    margin: auto;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(236, 72, 153, 0.25);
     animation: floatIn 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1172,6 +1175,10 @@ body.room-dimmed {
     background: #02040a !important;
 }
 
+body.room-dimmed .aurora-backdrop {
+    opacity: 0.12;
+}
+
 body.room-dimmed .main-content > section:not(.cake-section) {
     opacity: 0.15;
     filter: blur(2px);
@@ -1612,6 +1619,7 @@ body.room-dimmed .cake-section {
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
     border-radius: 24px;
     padding: 1.5rem;
     display: flex;
@@ -1620,7 +1628,6 @@ body.room-dimmed .cake-section {
     justify-content: center;
     text-align: center;
     background: var(--card-bg);
-    backdrop-filter: blur(18px);
     border: 1px solid var(--card-border);
     box-shadow: var(--card-shadow);
 }
@@ -2309,15 +2316,23 @@ footer a {
     }
 
     .brand-badge {
-        font-size: 0.98rem;
-        gap: 0.4rem;
-        flex-shrink: 0;
+        font-size: 0.9rem;
+        gap: 0.35rem;
+        flex-shrink: 1;
+        min-width: 0;
+        white-space: nowrap;
     }
 
     .music-pill {
-        padding: 0.2rem 0.45rem;
-        gap: 0.35rem;
-        flex-shrink: 0;
+        padding: 0.22rem 0.45rem;
+        gap: 0.28rem;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .btn-music-toggle {
+        min-width: 30px;
+        min-height: 30px;
     }
 
     /* Hide desktop-only volume slider on phones to prioritize space and thumb controls */
@@ -2328,11 +2343,11 @@ footer a {
     /* 16px font prevents iOS Safari auto-zoom; scaled visually */
     .music-style-select {
         font-size: 16px !important;
-        transform: scale(0.82);
+        transform: scale(0.8);
         transform-origin: center right;
-        max-width: 92px;
-        padding: 0.2rem 0.3rem;
-        margin: -4px 0;
+        max-width: 88px;
+        padding: 0.2rem 0.25rem;
+        margin: -4px -8px -4px -10px;
     }
 
     .equalizer-bars {
@@ -2440,16 +2455,32 @@ footer a {
         font-size: 0.92rem;
     }
 
-    /* Cards */
-    .entrance-card { padding: 2rem 1.25rem; border-radius: 22px; }
-    .parchment-letter { padding: 1.75rem 1.25rem; border-radius: 22px; }
-    .letter-body { font-size: 1.02rem; line-height: 1.72; }
+    /* Cards, Letter & Mobile Touch Targets */
+    .entrance-card { padding: 1.75rem 1.2rem; border-radius: 22px; }
+    .gift-box-icon { font-size: 4rem; }
+    .entrance-tag { margin: 1rem 0 0.6rem; font-size: 0.78rem; padding: 0.35rem 1rem; }
+    .entrance-card p { font-size: 0.96rem; margin-bottom: 1.4rem; }
+    .btn-open-surprise { width: 100%; justify-content: center; padding: 0.9rem 1.4rem; font-size: 1rem; }
+
+    .parchment-letter { padding: 1.6rem 1.2rem; border-radius: 22px; min-height: 340px; }
+    .parchment-letter::before { top: 1rem; right: 1rem; font-size: 1.5rem; }
+    .letter-to { font-size: 1.45rem; padding-right: 2rem; }
+    .letter-body { font-size: 1.02rem; line-height: 1.72; margin-bottom: 1.5rem; }
+    .letter-signature { font-size: 1.7rem; }
+
     .interactive-box { padding: 1.25rem; border-radius: 20px; }
-    .memory-gallery-section { padding: 1.75rem 0.95rem; border-radius: 24px; }
-    .story-deck-stage { width: 245px; height: 245px; }
-    .story-card.is-next { transform: translate3d(20px, 6px, 0) scale(0.9); }
-    .story-card.is-prev { transform: translate3d(-20px, 6px, 0) scale(0.9); }
+    .memory-gallery-section { padding: 1.75rem 0.9rem; border-radius: 24px; }
+    .story-deck-stage { width: min(68vw, 248px); height: min(68vw, 248px); }
+    .story-card.is-next { transform: translate3d(18px, 6px, 0) scale(0.9); }
+    .story-card.is-prev { transform: translate3d(-18px, 6px, 0) scale(0.9); }
+    .deck-nav-btn, .deck-heart-btn { width: 40px; height: 40px; }
+    .deck-dot { width: 32px; height: 32px; font-size: 0.78rem; }
+    .lightbox-frame { width: min(82vw, 330px); }
+    .lightbox-controls { gap: 1rem; }
     .flip-card { height: 195px; }
+    .flip-card-front, .flip-card-back { padding: 1.15rem; }
+    .flip-card-back p { font-size: 0.88rem; line-height: 1.45; }
+    .toast-msg { font-size: 0.86rem; padding: 0.65rem 1.15rem; max-width: calc(100vw - 1.5rem); }
 }
 
 /* Small / Narrow Mobile Devices (<= 380px: e.g. iPhone SE, Fold) */
@@ -2463,7 +2494,11 @@ footer a {
     }
 
     .brand-badge {
-        font-size: 0.88rem;
+        font-size: 0.82rem;
+    }
+
+    .equalizer-bars {
+        display: none;
     }
 
     .nav-btn {

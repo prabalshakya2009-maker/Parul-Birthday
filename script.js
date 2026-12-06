@@ -721,7 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.click();
             document.body.removeChild(link);
             if (revokeAfter) {
-                setTimeout(() => URL.revokeObjectURL(href), 1500);
+                setTimeout(() => URL.revokeObjectURL(href), 10000);
             }
             if (window.birthdayAudio) window.birthdayAudio.playBubbleSound();
             showToast(successMsg);
@@ -938,8 +938,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const storySources = storyImgEls.map(img => (img ? img.getAttribute('src') : ''));
     let activeDeckIdx = 0;
     let deckTouchStartX = 0;
+    let deckTouchStartY = 0;
     let tributeTimer = null;
     let touchStartX = 0;
+    let touchStartY = 0;
 
     function renderDeckPositions() {
         const total = storyCards.length;
@@ -1253,12 +1255,14 @@ document.addEventListener('DOMContentLoaded', () => {
         storyDeckStage.addEventListener('touchstart', (e) => {
             if (e.touches && e.touches.length === 1) {
                 deckTouchStartX = e.touches[0].clientX;
+                deckTouchStartY = e.touches[0].clientY;
             }
         }, { passive: true });
         storyDeckStage.addEventListener('touchend', (e) => {
             if (!e.changedTouches || e.changedTouches.length === 0) return;
             const dx = e.changedTouches[0].clientX - deckTouchStartX;
-            if (Math.abs(dx) > 40) {
+            const dy = e.changedTouches[0].clientY - deckTouchStartY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
                 goToDeckCard(activeDeckIdx + (dx < 0 ? 1 : -1));
             }
         }, { passive: true });
@@ -1296,12 +1300,14 @@ document.addEventListener('DOMContentLoaded', () => {
         photoLightbox.addEventListener('touchstart', (e) => {
             if (e.touches && e.touches.length === 1) {
                 touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
             }
         }, { passive: true });
         photoLightbox.addEventListener('touchend', (e) => {
             if (!e.changedTouches || e.changedTouches.length === 0) return;
             const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 45) {
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
                 stopTributeReel();
                 stepLightbox(dx < 0 ? 1 : -1);
             }
@@ -1324,6 +1330,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const starfieldCtx = starfieldCanvas ? starfieldCanvas.getContext('2d') : null;
     const confettiCtx = celebrationCanvas.getContext('2d');
     let stars = [];
+    let lastStarWidth = 0;
+    let lastStarHeight = 0;
     let confettiParticles = [];
     let fireworks = [];
     let floatingTexts = [];
@@ -1370,7 +1378,11 @@ document.addEventListener('DOMContentLoaded', () => {
             starfieldCanvas.style.height = h + 'px';
             starfieldCtx.setTransform(1, 0, 0, 1, 0, 0);
             starfieldCtx.scale(dpr, dpr);
-            initStars(w, h);
+            if (stars.length === 0 || w !== lastStarWidth || Math.abs(h - lastStarHeight) > 120) {
+                initStars(w, h);
+                lastStarWidth = w;
+                lastStarHeight = h;
+            }
         }
 
         celebrationCanvas.width = Math.floor(w * dpr);
@@ -1734,20 +1746,15 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pointermove', (e) => {
         if (isSparklerActive && isMouseDown) {
             addSparklerPoint(e.clientX, e.clientY);
-        } else if (Math.random() < 0.22 && !e.target.closest('.entrance-overlay')) {
+        } else if (e.pointerType !== 'touch' && Math.random() < 0.22 && !e.target.closest('.entrance-overlay')) {
             confettiParticles.push(new StarDustParticle(e.clientX, e.clientY));
         }
     });
 
-    window.addEventListener('touchmove', (e) => {
-        if (isSparklerActive && e.touches && e.touches.length > 0) {
-            const touch = e.touches[0];
-            addSparklerPoint(touch.clientX, touch.clientY);
-        }
-    }, { passive: true });
-
-    window.addEventListener('pointerup', () => {
-        isMouseDown = false;
+    ['pointerup', 'pointercancel'].forEach(evt => {
+        window.addEventListener(evt, () => {
+            isMouseDown = false;
+        });
     });
 
     window.addEventListener('click', (e) => {
