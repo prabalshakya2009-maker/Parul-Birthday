@@ -1863,6 +1863,9 @@ body.room-dimmed .cake-section {
     border-radius: 50%;
     overflow: hidden;
     background: #0f172a;
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .story-img {
@@ -1872,26 +1875,25 @@ body.room-dimmed .cake-section {
     object-position: center center;
     display: block;
     transform: scale(1.13);
-    transition: filter 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .story-card.is-locked .story-img {
-    filter: blur(22px) brightness(0.65) saturate(1.3);
-    transform: scale(1.24);
+    filter: blur(14px) brightness(0.76) saturate(1.15);
+    transform: scale(1.22);
 }
 
 .story-seal {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.28), rgba(15, 23, 42, 0.56));
-    backdrop-filter: blur(8px);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.18), rgba(15, 23, 42, 0.42));
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    transition: opacity 0.55s ease, visibility 0.55s ease;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 .story-card:not(.is-locked) .story-seal {
@@ -2378,9 +2380,15 @@ footer a {
         gap: 0.25rem;
     }
 
+    /* Never hide sections behind scroll-reveal opacity on phones */
+    .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
     /* Main Content */
     .main-content {
-        margin: 1rem auto 3rem;
+        margin: 1.5rem auto 3rem;
         padding: 0 0.75rem;
     }
 

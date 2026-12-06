@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Smooth Scroll-Reveal Observer
+    // Smooth Scroll-Reveal Observer with mobile/scroll safety
     const revealSections = document.querySelectorAll('.reveal-section');
     if ('IntersectionObserver' in window) {
         const revealObs = new IntersectionObserver((entries, obs) => {
@@ -155,8 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.01 });
         revealSections.forEach(sec => revealObs.observe(sec));
+        setTimeout(() => {
+            revealSections.forEach(sec => sec.classList.add('is-visible'));
+        }, 1200);
     } else {
         revealSections.forEach(sec => sec.classList.add('is-visible'));
     }
@@ -240,13 +243,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2800);
     }
 
-    // Theme Toggle Button in Nav
-    btnThemeToggle.addEventListener('click', () => {
-        currentThemeIdx = (currentThemeIdx + 1) % themes.length;
-        const nextTheme = themes[currentThemeIdx];
-        applyTheme(nextTheme);
-        showToast(`Theme: ${nextTheme.toUpperCase()} ✨`);
-    });
+    // Theme Toggle Button (if present)
+    if (btnThemeToggle) {
+        btnThemeToggle.addEventListener('click', () => {
+            currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+            const nextTheme = themes[currentThemeIdx];
+            applyTheme(nextTheme);
+            showToast(`Theme: ${nextTheme.toUpperCase()} ✨`);
+        });
+    }
 
     // --- 2. ENTRANCE & AUDIO START ---
     async function openBirthdaySurprise() {
@@ -279,23 +284,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // Audio Controls UI Binding
     if (window.birthdayAudio) {
         window.birthdayAudio.onPlayStateChange = (isPlaying) => {
-            if (isPlaying) {
-                equalizerBars.classList.add('playing');
-                musicIcon.textContent = '⏸️';
-            } else {
-                equalizerBars.classList.remove('playing');
-                musicIcon.textContent = '▶️';
-            }
+            if (equalizerBars) equalizerBars.classList.toggle('playing', isPlaying);
+            if (musicIcon) musicIcon.textContent = isPlaying ? '⏸️' : '▶️';
         };
 
-        btnMusicToggle.addEventListener('click', () => {
-            window.birthdayAudio.togglePlay();
-        });
+        if (btnMusicToggle) {
+            btnMusicToggle.addEventListener('click', () => {
+                window.birthdayAudio.togglePlay();
+            });
+        }
 
-        musicStyleSelect.addEventListener('change', (e) => {
-            window.birthdayAudio.setStyle(e.target.value);
-            showToast(`Music style: ${e.target.selectedOptions[0].text}`);
-        });
+        if (musicStyleSelect) {
+            musicStyleSelect.addEventListener('change', (e) => {
+                window.birthdayAudio.setStyle(e.target.value);
+                showToast(`Music style: ${e.target.selectedOptions[0].text}`);
+            });
+        }
 
         if (volumeSlider) {
             volumeSlider.addEventListener('input', (e) => {
@@ -304,11 +308,13 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        btnMute.addEventListener('click', () => {
-            const muted = window.birthdayAudio.toggleMute();
-            btnMute.textContent = muted ? '🔇' : '🔊';
-            showToast(muted ? 'Audio muted' : 'Audio unmuted');
-        });
+        if (btnMute) {
+            btnMute.addEventListener('click', () => {
+                const muted = window.birthdayAudio.toggleMute();
+                btnMute.textContent = muted ? '🔇' : '🔊';
+                showToast(muted ? 'Audio muted' : 'Audio unmuted');
+            });
+        }
     }
 
     // --- 3. CAKE & CANDLE INTERACTIONS ---
@@ -935,6 +941,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Interactive Story Deck, Mobile Story Reel & 4-Photo Collage Export
     const storyImgEls = Array.from(storyCards).map(card => card.querySelector('.story-img'));
+    storyImgEls.forEach((img, i) => {
+        if (!img) return;
+        img.addEventListener('error', () => {
+            const tapLabel = storyCards[i] && storyCards[i].querySelector('.seal-tap');
+            if (tapLabel) tapLabel.textContent = 'Photo Missing';
+        });
+    });
     const storySources = storyImgEls.map(img => (img ? img.getAttribute('src') : ''));
     let activeDeckIdx = 0;
     let deckTouchStartX = 0;
